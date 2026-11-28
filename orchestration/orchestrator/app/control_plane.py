@@ -636,6 +636,31 @@ class Orchestrator:
             # (unknown_lane) but we still need to surface the lane/model mismatch.
             resolved_lane = getattr(decision, "resolved_lane", None)
             resolved_model = getattr(decision, "resolved_model", None)
+            # Fail-closed type validation (bool-coerce pitfall): a present
+            # non-bool/non-str on an authoritative decision field must refuse
+            # with a typed reason, never be truthiness-coerced at the seam
+            # (``bool("yes")`` is True; a stringy ``allowed`` is not
+            # authorization). Present-and-wrong-type names the field; absent
+            # (None) keeps the documented default on each check below.
+            if not isinstance(decision.allowed, bool):
+                raise RoutingBlocked(
+                    "inference_decision_invalid",
+                    f"enforcer returned non-boolean allowed={decision.allowed!r}",
+                )
+            if not isinstance(decision.decision, str):
+                raise RoutingBlocked(
+                    "inference_decision_invalid",
+                    f"enforcer returned non-string decision={decision.decision!r}",
+                )
+            for field_name, value in (
+                ("resolved_lane", resolved_lane),
+                ("resolved_model", resolved_model),
+            ):
+                if value is not None and not isinstance(value, str):
+                    raise RoutingBlocked(
+                        "inference_decision_invalid",
+                        f"enforcer returned non-string {field_name}={value!r}",
+                    )
             if resolved_lane and resolved_lane != approved_provider:
                 raise RoutingBlocked("unapproved_pair", f"policy-resolved lane '{resolved_lane}' != approved provider '{approved_provider}'")
             if resolved_model and resolved_model != approved_model:
