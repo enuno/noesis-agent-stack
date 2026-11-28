@@ -1,7 +1,7 @@
 model:
-  default: kimi-k2.7-code
-  provider: kimi-coding
-  base_url: ''
+  default: MiniMax-M3
+  provider: minimax-oauth
+  base_url: https://api.minimax.io/anthropic
 providers:
   openrouter:
     api_key: ${OPENROUTER_API_KEY}
