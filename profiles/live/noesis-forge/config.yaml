@@ -1,7 +1,7 @@
 model:
-  default: kimi-k2.7-code
-  provider: kimi-coding
-  base_url: ''
+  default: MiniMax-M3
+  provider: minimax-oauth
+  base_url: https://api.minimax.io/anthropic
 providers:
   openrouter:
     api_key: ${OPENROUTER_API_KEY}
@@ -350,7 +350,7 @@ dashboard:
     username: elvis
     password_hash: ''
     password: ''
-    secret: +3Cq/tRJVm6InQAnxxrH9Zmk1ffH7stCSThUZhBzc+E=
+    secret: ''
     session_ttl_seconds: 43200
   public_url: ''
 privacy:
@@ -876,7 +876,7 @@ mcp_servers:
     connect_timeout: 30
     timeout: 120
   brightdata:
-    url: https://mcp.brightdata.com/sse?token=1de7d376-354a-4d58-ac98-de0a36f1d136&groups=advanced_scraping
+    url: https://mcp.brightdata.com/sse?token=''&groups=advanced_scraping
     connect_timeout: 30
     timeout: 120
   us-legal:

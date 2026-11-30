@@ -100,6 +100,48 @@ approved_lanes:
     notes: Currently observed active fleet baseline from safe active-profile metadata. Approval here is design-only; runtime
       remains unchanged. If kimi-k2.7-code becomes an alias rather than an immutable model identifier, promotion must reclassify
       this as blocked_missing_configuration.
+  MINIMAX_OAUTH:
+    status: approved
+    provider_family: minimax
+    hermes_provider: minimax-oauth
+    permitted_profile_types:
+    - coder
+    permitted_task_classes:
+    - implementation_planning
+    - structured_worker
+    - code_critique
+    permitted_data_classes:
+    - public
+    - internal
+    prohibited_data_classes:
+    - confidential
+    - restricted
+    - secret
+    execution_mode_max: bounded_execution
+    model_aliases:
+    - minimax-oauth
+    pinned_models:
+    - MiniMax-M3
+    required_capabilities:
+    - chat_completions
+    - repository_reasoning
+    - structured_text_output
+    required_policy_checks:
+    - no_secret_payload
+    - risk_gate
+    - tool_scope_unchanged
+    - schema_when_worker
+    - provider_substitution_logged
+    max_risk_tier: r2
+    fallback_eligible: false
+    notes: Proposed 2026-11-26 under the operator directive that each profile's live config is the selector and this file
+      is the validator. Cost basis unknown (not zero). MiniMax Open Platform Terms of Service (effective 2026-03-30, platform.minimax.io/protocol/terms-of-service)
+      state client input and generated content may be used to provide, maintain, develop, and improve services, so this
+      lane is restricted to public/internal data; provider entity Nanonoble Pte. Ltd. (Singapore); retention and residency
+      per platform.minimax.io/protocol/privacy-policy (not independently verified for this account). OAuth automation-use
+      permission for agent-driven bounded_execution is UNVERIFIED and must be confirmed before any launch. status approved
+      takes effect only when this reviewed change set is applied by the operator; until then this entry is inert text. max_risk_tier
+      r2 matches the fleet baseline cap for a bounded executor; lower it if qualification evidence is absent at review.
   PERPLEXITY_API:
     status: proposed
     provider_family: perplexity

@@ -102,23 +102,27 @@ profiles:
     merges unreviewed.
   observed_runtime:
     source: active_hermes
-    provider_lane: KIMI_CODE
-    model_alias_or_id: kimi-k2.7-code
-    evidence: 'active profile metadata: ~/.hermes/profiles/noesis-forge/config.yaml'
+    provider_lane: MINIMAX_OAUTH
+    model_alias_or_id: MiniMax-M3
+    evidence: 'active profile metadata: ~/.hermes/profiles/noesis-forge/config.yaml (verified 2026-11-26)'
   repo_declared:
-    provider_lane: KIMI_CODE
-    model_alias_or_id: kimi-k2.7-code
-    evidence: profiles/live/noesis-forge/config.yaml
+    provider_lane: MINIMAX_OAUTH
+    model_alias_or_id: MiniMax-M3
+    evidence: profiles/live/noesis-forge/config.yaml (updated in this change set)
   alignment: aligned
   resolution:
     state: needs_evidence
-    rationale: Observed safe runtime route matches repository declaration, but live activation still requires review under
-      proposed policy.
+    rationale: Declared pair reconciled to the operator-verified live profile (minimax-oauth/MiniMax-M3) on 2026-11-26 under
+      the profile-config-is-selector directive. Lane MINIMAX_OAUTH added to inference-routing.yaml in the same change set.
+      Activation stays gated on MiniMax OAuth automation-use verification, seat credential provisioning, and independent
+      review.
     required_gates:
     - independent_provider_review
     - qa_or_policy_gate
     - routing_matrix_review
     - evals/inference-routing.eval.yaml
+    - minimax_oauth_terms_verification
+    - seat_credential_provisioning
   target_routing_class: implementation_coder
 - profile_id: noesis-sentinel
   profile_type: security
