@@ -347,11 +347,11 @@ jobs:
           set -eu
           cat <<'EOF'
           Expected orchestrator baseline on this workflow revision:
-            failed=0 skipped=2 xfailed=2 xpassed=0
+            failed=0 skipped=2 xfailed=0 xpassed=0
             passed>=608 on the proposed merge state (floor; 608 is base plus this CI change)
-            failed=0 errors=0 xpassed=0 are exact. skipped=2 and xfailed=2 are exact.
+            failed=0 errors=0 xpassed=0 are exact. skipped=2 and xfailed=0 are exact.
           Focused C, when present, must be passed>=147. The combined job locks exact counts.
-          xfailed must be G2 observe_deny_does_not_authorize and G3 resolved_pair_must_match.
+          xfailed is 0. G2 observe_deny_does_not_authorize and G3 resolved_pair_must_match now pass; their markers were removed because the defects are repaired.
           xpassed must be 0. G1 and G4 markers were removed because those defects are already repaired.
           skipped must be the two requires_historical_ledger tests. Do not synthesize that fixture.
           Do not ignore, xfail, or swallow any failing test, including
@@ -659,7 +659,7 @@ jobs:
           ec=$?
           set -e
           cat "$RUNNER_TEMP/suite.txt"
-          "$PY_DIR/python" "$RUNNER_TEMP/assert_pytest_summary.py" "$RUNNER_TEMP/suite.txt" 0 2 2 0 "" 608
+          "$PY_DIR/python" "$RUNNER_TEMP/assert_pytest_summary.py" "$RUNNER_TEMP/suite.txt" 0 2 0 0 "" 608
           if [ "$ec" -ne 0 ]; then
             echo "orchestrator suite pytest exited $ec"
             exit "$ec"
@@ -1007,10 +1007,10 @@ jobs:
           extended and did not add a test. This is not the earlier
           verdict-shape Phase D repair slice named above, and it is not a
           live canary:
-            passed=937 failed=0 skipped=2 xfailed=2 xpassed=0
+            passed=947 failed=0 skipped=2 xfailed=0 xpassed=0
           These combined counts are exact. Do not turn them into floors.
           Focused A must be 39 passed. Focused C must be 147 passed.
-          xfailed is G2 and G3 only. Do not delete those markers to go green.
+          xfailed is 0. G2 and G3 now pass. Do not add markers to hide a failure.
           skipped is the two historical-ledger tests. Do not create that fixture.
           Measured commits, fetched by SHA. A different object fails this job:
             A 8528bf0d736521d32f0f1fcd93728fd4a6087485
@@ -1268,7 +1268,7 @@ jobs:
           ec=$?
           set -e
           cat "$RUNNER_TEMP/suite.txt"
-          "$PY_DIR/python" "$RUNNER_TEMP/assert_pytest_summary.py" "$RUNNER_TEMP/suite.txt" 0 2 2 0 937
+          "$PY_DIR/python" "$RUNNER_TEMP/assert_pytest_summary.py" "$RUNNER_TEMP/suite.txt" 0 2 0 0 947
           if [ "$ec" -ne 0 ]; then
             echo "combined orchestrator suite pytest exited $ec"
             exit "$ec"
